@@ -1,0 +1,93 @@
+﻿@model IEnumerable<smv.Models.Empleado.EmpleadoListarVM>
+
+@{
+    ViewData["Title"] = "Listado de Empleados";
+}
+
+<h2 class="fs-5">Listado de Empleados</h2>
+
+<a asp-action="Create" class="btn btn-primary btn-sm mb-2 table-sm small">
+    ➕ Nuevo Empleado
+</a>
+
+<table class="table table-bordered table-striped table-sm" style="font-size: 0.75rem;">
+    <thead>
+        <tr>
+            <th>Cédula</th>
+            <th>Nombre y Apellido</th>
+            <th>Nacimiento</th>
+            <th>Correo</th>
+            <th>Rol</th>
+            <th>Activo</th>
+
+            <th>Cargo</th>
+            <th>Foto</th>
+            <th>Fecha Ingreso</th>
+            <th>Salario</th>
+            <th>Bono (%)</th>
+            <th>Acciones</th>
+        </tr>
+        <tr>
+            <th><input class="form-control form-control-sm filtro" data-col="0" /></th>
+            <th><input class="form-control form-control-sm filtro" data-col="1" /></th>
+            <th></th>
+            <th><input class="form-control form-control-sm filtro" data-col="3" /></th>
+            <th>
+                <select class="form-select form-select-sm filtro" data-col="4">
+                    <option value="">Todos</option>
+                    <option>Cliente</option>
+                    <option>Administrador</option>
+                </select>
+            </th>
+            <th>
+                <select class="form-select form-select-sm filtro" data-col="5">
+                    <option value="">Todos</option>
+                    <option>Sí</option>
+                    <option>No</option>
+                </select>
+            </th>
+            <th></th>
+            <th></th>
+            <th><input class="form-control form-control-sm filtro" data-col="9" /></th>
+            <th><input class="form-control form-control-sm filtro" data-col="10" /></th>
+            <th><input class="form-control form-control-sm filtro" data-col="11" /></th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var e in Model)
+        {
+            <tr>
+                <td>@e.Cedula</td>
+                <td>@e.Nombre @e.Apellido</td>
+                <td>@e.FechaNacimiento.ToString("dd/MM/yyyy")</td>
+                <td>@e.Correo</td>
+                <td>@e.PasswordHash</td>
+                <td>@e.RolNombre</td>
+                <td>@e.ActivoTexto</td>
+
+                <td>@e.NombreCargo</td>
+                <td>@e.Foto</td>
+                <td>@e.FechaIngreso</td>
+                <td>@e.Salario</td>
+                <td>@e.BonoPorcentaje</td>
+                <td class="text-nowrap">
+                    <a asp-action="Edit" asp-route-id="@e.Id"
+                       class="btn btn-warning btn-sm py-0 px-1">
+                        ✏️
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@e.Id"
+                       class="btn btn-danger btn-sm py-0 px-1">
+                        🗑️
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts{
+    <script>
+
+    </script>
+}

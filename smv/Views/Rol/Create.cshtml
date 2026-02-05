@@ -1,0 +1,18 @@
+﻿@model smv.Models.Rol.RolCrearVM
+
+<h2>Crear Rol</h2>
+
+<form asp-action="Create" method="post">
+    <div class="col-md-4 mb-3">
+        <label>Nombre</label>
+        <input asp-for="Nombre" class="form-control" />
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <label>Descripción</label>
+        <textarea asp-for="Descripcion" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

@@ -1,0 +1,45 @@
+﻿@model IEnumerable<smv.Models.Rol.RolListarVM>
+
+@{
+    ViewData["Title"] = "Listado de Roles";
+}
+
+<h2>Listado de Roles</h2>
+
+<div class="mb-3">
+    <a asp-controller="Rol"
+       asp-action="Create"
+       class="btn btn-primary mb-3">
+        ➕ Nuevo Rol
+    </a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var rol in Model)
+        {
+            <tr>
+                <td>@rol.Id</td>
+                <td>@rol.Nombre</td>
+                <td>@rol.Descripcion</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@rol.Id" class="btn btn-sm btn-warning">
+                        Editar
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@rol.Id" class="btn btn-sm btn-danger">
+                        Eliminar
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

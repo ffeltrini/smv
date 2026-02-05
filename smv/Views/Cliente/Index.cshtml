@@ -1,0 +1,123 @@
+﻿@model IEnumerable<smv.Models.Cliente.ClienteListarVM>
+
+@{
+    ViewData["Title"] = "Listado de Clientes";
+}
+
+<h2 class="fs-5">Listado de Clientes</h2>
+
+<a asp-action="Create" class="btn btn-primary btn-sm mb-2 table-sm small">
+    ➕ Nuevo Cliente
+</a>
+
+<table class="table table-bordered table-striped table-sm" style="font-size: 0.75rem;">
+    <thead style="font-size: 0.7rem;">
+        <tr>
+            <th>Cédula</th>
+            <th>Nombre y Apellido</th>
+            <th>Nacimiento</th>
+            <th>Correo</th>
+            <th>Rol</th>
+            <th>Activo</th>
+            <th>Licencia</th>
+            <th>Fecha Inicio</th>
+            <th>Actividad</th>
+            <th>Frecuente</th>
+            <th>Puntos</th>
+            <th>Acciones</th>
+        </tr>
+        <tr>
+            <th><input class="form-control form-control-sm filtro" data-col="0" /></th>
+            <th><input class="form-control form-control-sm filtro" data-col="1" /></th>
+            <th></th>
+            <th><input class="form-control form-control-sm filtro" data-col="3" /></th>
+            <th>
+                <select class="form-select form-select-sm filtro" data-col="4">
+                    <option value="">Todos</option>
+                    <option>Cliente</option>
+                    <option>Administrador</option>
+                </select>
+            </th>
+            <th>
+                <select class="form-select form-select-sm filtro" data-col="5">
+                    <option value="">Todos</option>
+                    <option>Sí</option>
+                    <option>No</option>
+                </select>
+            </th>
+            <th></th>
+            <th><input class="form-control form-control-sm filtro" data-col="8" /></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Cedula</td>
+                <td>@c.Nombre @c.Apellido</td>
+                <td>@c.FechaNacimiento.ToString("dd/MM/yyyy")</td>
+                <td>@c.Correo</td>
+                <td>@c.RolNombre</td>
+                <td>@c.ActivoTexto</td>
+
+                <td>@c.LicenciaId</td>
+                <td>@c.FechaInicioTexto</td>
+                <td>@c.Actividad</td>
+                <td>@c.FrecuenteTexto</td>
+                <td>@c.Puntos</td>
+                <td class="text-nowrap">
+                    <a asp-action="Edit" asp-route-id="@c.Id"
+                       class="btn btn-warning btn-sm py-0 px-1">
+                        ✏️
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@c.Id"
+                       class="btn btn-danger btn-sm py-0 px-1">
+                        🗑️
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll(".filtro").forEach(filtro => {
+            filtro.addEventListener("keyup", filtrar);
+            filtro.addEventListener("change", filtrar);
+        });
+
+        function filtrar() {
+            const filtros = document.querySelectorAll(".filtro");
+            const filas = document.querySelectorAll("tbody tr");
+
+            filas.forEach(fila => {
+                let mostrar = true;
+
+                filtros.forEach(filtro => {
+                    const valor = filtro.value.toLowerCase();
+                    if (!valor) return;
+
+                    const col = filtro.dataset.col;
+                    const celda = fila.children[col];
+
+                    if (!celda || !celda.innerText.toLowerCase().includes(valor)) {
+                        mostrar = false;
+                    }
+                });
+
+                fila.style.display = mostrar ? "" : "none";
+            });
+        }
+
+
+    </script>
+
+}
+
+
+
